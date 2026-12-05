@@ -27,6 +27,8 @@ public static class DependencyInjection
         services.AddSingleton<ITokenService, JwtTokenService>();
 
         services.AddScoped<IUsuarioRepository, UsuarioRepository>();
+        services.AddScoped<ITarefaRepository, TarefaRepository>();
+        services.AddScoped<ICategoriaRepository, CategoriaRepository>();
 
         services.AddScoped<DadosDemonstracao>();
         return services;

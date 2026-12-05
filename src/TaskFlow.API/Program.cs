@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using TaskFlow.API.Security;
 using TaskFlow.Application;
 using TaskFlow.Application.Interfaces;
@@ -11,7 +12,10 @@ builder.Services.AddInfrastructure(builder.Configuration);
 
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IUsuarioAtual, UsuarioAtual>();
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+        // Enums como texto no JSON: "Pendente", "Alta" em vez de 1, 3.
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
 var app = builder.Build();
 

@@ -13,6 +13,8 @@ public static class DependencyInjection
 
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IUsuarioService, UsuarioService>();
+        services.AddScoped<ITarefaService, TarefaService>();
+        services.AddScoped<IDashboardService, DashboardService>();
 
         return services;
     }
