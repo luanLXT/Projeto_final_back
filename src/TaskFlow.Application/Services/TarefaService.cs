@@ -94,14 +94,14 @@ public class TarefaService(
     }
 
     private async Task<Tarefa> ObterTarefaDoUsuarioAsync(Guid id, CancellationToken ct) =>
-        await tarefas.ObterDoUsuarioAsync(id, usuarioAtual.Id, ct) ?? throw new NotFoundException("Tarefa");
+        await tarefas.ObterDoUsuarioAsync(id, usuarioAtual.Id, ct) ?? throw new NotFoundException("Tarefa não encontrada.");
 
     private async Task GarantirCategoriaDoUsuarioAsync(Guid? categoriaId, CancellationToken ct)
     {
         if (categoriaId is null) return;
 
         _ = await categorias.ObterDoUsuarioAsync(categoriaId.Value, usuarioAtual.Id, ct)
-            ?? throw new NotFoundException("Categoria");
+            ?? throw new NotFoundException("Categoria não encontrada.");
     }
 
     private TarefaResponse ParaResposta(Tarefa tarefa) => TarefaResponse.De(tarefa, dataHora.Hoje);

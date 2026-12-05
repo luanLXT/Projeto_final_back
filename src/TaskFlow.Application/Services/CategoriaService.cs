@@ -75,7 +75,7 @@ public class CategoriaService(
     }
 
     private async Task<Categoria> ObterCategoriaDoUsuarioAsync(Guid id, CancellationToken ct) =>
-        await categorias.ObterDoUsuarioAsync(id, usuarioAtual.Id, ct) ?? throw new NotFoundException("Categoria");
+        await categorias.ObterDoUsuarioAsync(id, usuarioAtual.Id, ct) ?? throw new NotFoundException("Categoria não encontrada.");
 
     private async Task<CategoriaResponse> ParaRespostaAsync(Categoria c, CancellationToken ct) =>
         new(c.Id, c.Nome, await categorias.ContarTarefasAsync(c.Id, ct), c.CriadaEmUtc);

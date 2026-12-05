@@ -49,5 +49,5 @@ public class UsuarioService(
     }
 
     private async Task<Usuario> ObterUsuarioLogadoAsync(CancellationToken ct) =>
-        await usuarios.ObterPorIdAsync(usuarioAtual.Id, ct) ?? throw new NotFoundException("Usuário");
+        await usuarios.ObterPorIdAsync(usuarioAtual.Id, ct) ?? throw new NotFoundException("Usuário não encontrado.");
 }
