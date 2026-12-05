@@ -37,6 +37,10 @@ await app.Services.InicializarBancoAsync();
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseStatusCodePages(); // 401/403/404 sem corpo também viram ProblemDetails
 
+// Front-end (HTML, CSS e JS puro em wwwroot): "/" abre o index.html (tela de login)
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.UseSwagger();
 app.UseSwaggerUI(options =>
 {
@@ -50,5 +54,3 @@ app.MapControllers();
 
 app.Run();
 
-/// <summary>Exposto para os testes de integração (WebApplicationFactory).</summary>
-public partial class Program;

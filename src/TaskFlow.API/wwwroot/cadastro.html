@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criar conta · TaskFlow</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="tela-acesso">
+    <section class="cartao-acesso">
+      <div class="marca">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m8 12 3 3 5-6"/></svg>
+        TaskFlow
+      </div>
+      <h1>Criar conta</h1>
+      <p class="subtitulo">Leva menos de um minuto.</p>
+
+      <form id="form-cadastro" novalidate>
+        <div class="erro-geral" data-erro="geral" role="alert"></div>
+        <div class="campo">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" autocomplete="name" required autofocus>
+          <span class="erro" data-erro="nome"></span>
+        </div>
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <span class="erro" data-erro="email"></span>
+        </div>
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <input id="senha" name="senha" type="password" autocomplete="new-password" required minlength="8">
+          <span class="dica">Mínimo de 8 caracteres, com pelo menos uma letra e um número.</span>
+          <span class="erro" data-erro="senha"></span>
+        </div>
+        <div class="campo">
+          <label for="confirmacao">Confirme a senha</label>
+          <input id="confirmacao" name="confirmacao" type="password" autocomplete="new-password" required>
+          <span class="erro" data-erro="confirmacao"></span>
+        </div>
+        <button class="btn btn-bloco" type="submit">Criar conta</button>
+      </form>
+
+      <p class="rodape">Já tem conta? <a href="/">Entrar</a></p>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/cadastro.js"></script>
+</body>
+</html>
