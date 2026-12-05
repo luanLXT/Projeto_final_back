@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+**/appsettings.Development.json
+.env
+.git/
+.vs/
+.vscode/
+tests/
+docs/

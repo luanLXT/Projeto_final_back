@@ -1,4 +1,5 @@
-# Sobe o banco PostgreSQL (e a API, na etapa final) com: docker compose up -d
+# Sobe o banco PostgreSQL e a API com um único comando:
+#   docker compose up -d --build
 # As senhas vêm do arquivo .env (copie de .env.example).
 services:
   db:
@@ -19,6 +20,21 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+
+  api:
+    build: .
+    container_name: taskflow-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Dentro da rede do Docker, a API acessa o banco pelo nome "db" na porta interna 5432.
+      ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=${POSTGRES_DB:-taskflow};Username=${POSTGRES_USER:-taskflow};Password=${POSTGRES_PASSWORD};Gss Encryption Mode=Disable"
+      Jwt__Key: ${JWT_KEY:?Defina JWT_KEY no arquivo .env}
+      App__CriarDadosDemo: "true"
+    ports:
+      - "8080:8080"
 
 volumes:
   taskflow-pgdata:
