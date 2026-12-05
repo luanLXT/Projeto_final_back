@@ -54,6 +54,6 @@ public class ExemplosSchemaFilter : ISchemaFilter
     public void Apply(IOpenApiSchema schema, SchemaFilterContext context)
     {
         if (schema is OpenApiSchema concreto && Exemplos.TryGetValue(context.Type, out var criarExemplo))
-            concreto.Example = criarExemplo();
+            concreto.Examples = [criarExemplo()];
     }
 }
